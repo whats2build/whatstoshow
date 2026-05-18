@@ -40,9 +40,74 @@ import { Button } from "@/components/ui/button";
 
 import heroBg from "./assets/hero-bg.png";
 import featureImg from "./assets/feature.png";
-import logo from "@assets/image_1779086464639.png";
 
 const queryClient = new QueryClient();
+
+function BrandLogo({ className = "" }: { className?: string }) {
+  const cyan = "hsl(185,100%,45%)";
+  return (
+    <svg
+      viewBox="0 0 235 58"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-label="Whats2Build Solutions"
+    >
+      {/* Hexagon background glow */}
+      <polygon
+        points="29,3 51.5,16 51.5,42 29,55 6.5,42 6.5,16"
+        fill={cyan}
+        fillOpacity="0.10"
+        stroke={cyan}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      {/* Accent inner line */}
+      <polygon
+        points="29,10 44,18.5 44,36.5 29,45 14,36.5 14,18.5"
+        fill="none"
+        stroke={cyan}
+        strokeWidth="0.6"
+        strokeOpacity="0.4"
+        strokeLinejoin="round"
+      />
+      {/* W letter */}
+      <text
+        x="29"
+        y="37"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="900"
+        fill={cyan}
+        fontFamily="Outfit, sans-serif"
+      >W</text>
+
+      {/* Brand name: Whats 2 Build */}
+      <text
+        y="33"
+        fontFamily="Outfit, sans-serif"
+        fontSize="24"
+        fontWeight="800"
+        letterSpacing="-0.3"
+      >
+        <tspan x="64" fill="white">Whats</tspan>
+        <tspan fill={cyan} fontSize="26" fontWeight="900">2</tspan>
+        <tspan fill="white">Build</tspan>
+      </text>
+
+      {/* Subtitle */}
+      <text
+        x="65"
+        y="49"
+        fontSize="7.5"
+        fontWeight="500"
+        fill={cyan}
+        fillOpacity="0.65"
+        fontFamily="'Space Mono', monospace"
+        letterSpacing="4.5"
+      >SOLUTIONS</text>
+    </svg>
+  );
+}
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -66,7 +131,7 @@ function Navbar() {
     <nav className="fixed top-0 w-full z-40 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="container mx-auto px-4 md:px-6 h-24 flex items-center justify-between">
         <div className="flex items-center">
-          <img src={logo} alt="Whats2Build Solutions" className="h-20 w-auto object-contain rounded-xl shadow-lg shadow-black/40" />
+          <BrandLogo className="h-14 w-auto" />
         </div>
         
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
@@ -347,7 +412,7 @@ function Footer() {
     <footer className="border-t border-border/50 bg-background py-12">
       <div className="container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center">
-          <img src={logo} alt="Whats2Build Solutions" className="h-16 w-auto object-contain rounded-xl shadow-md shadow-black/30" />
+          <BrandLogo className="h-12 w-auto" />
         </div>
         <p className="text-sm font-mono text-muted-foreground">
           © {new Date().getFullYear()} Whats2Build Engineering. All systems nominal.

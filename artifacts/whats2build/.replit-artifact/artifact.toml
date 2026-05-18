@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Whats2Build"
+version = "1.0.0"
+id = "artifacts/whats2build"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24583
+
+[services.development]
+run = "pnpm --filter @workspace/whats2build run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/whats2build", "run", "build" ]
+publicDir = "artifacts/whats2build/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24583"
+BASE_PATH = "/"

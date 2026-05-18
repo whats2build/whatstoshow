@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "zMRjGmRDvImM_A1TbjIxI"
+uri = "file://artifacts/whats2build/src/assets/hero-bg.png"
+type = "image"
+title = "abstract software architecture"
+
+[[generated]]
+id = "sQlxox6hCTlVqnu49l1p7"
+uri = "file://artifacts/whats2build/src/assets/feature.png"
+type = "image"
+title = "modern engineering workspace"

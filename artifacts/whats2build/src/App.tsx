@@ -1,5 +1,5 @@
 import React from "react";
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { Switch, Route, Router as WouterRouter, Link, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import {
@@ -124,23 +124,37 @@ const staggerContainer = {
   }
 };
 
+const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "Success Stories", href: "/success-stories" },
+  { label: "Projects", href: "/projects" },
+  { label: "Feedback", href: "/feedback" },
+];
+
 function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
+  const [location] = useLocation();
 
   return (
     <nav className="fixed top-0 w-full z-40 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="container mx-auto px-4 md:px-6 h-24 flex items-center justify-between">
-        <div className="flex items-center">
+        <Link href="/" className="flex items-center">
           <BrandLogo className="h-14 w-auto" />
-        </div>
-        
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-          <a href="#services" className="hover:text-primary transition-colors">Services</a>
-          <a href="#tech" className="hover:text-primary transition-colors">Technologies</a>
-          <a href="#workshop" className="hover:text-primary transition-colors">Our Approach</a>
-          <Button variant="default" className="font-semibold" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
-            Start a Project
-          </Button>
+        </Link>
+
+        <div className="hidden md:flex items-center gap-7 text-sm font-medium">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`transition-colors ${location === link.href ? "text-primary font-semibold" : "text-muted-foreground hover:text-primary"}`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/contact">
+            <Button variant="default" className="font-semibold">Contact Us</Button>
+          </Link>
         </div>
 
         <button className="md:hidden text-foreground" onClick={() => setIsOpen(!isOpen)}>
@@ -150,15 +164,33 @@ function Navbar() {
 
       {isOpen && (
         <div className="md:hidden bg-background border-b border-border/50 px-4 py-4 flex flex-col gap-4 text-sm">
-          <a href="#services" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">Services</a>
-          <a href="#tech" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">Technologies</a>
-          <a href="#workshop" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">Our Approach</a>
-          <Button variant="default" className="w-full font-semibold" onClick={() => { setIsOpen(false); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
-            Start a Project
-          </Button>
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className={`transition-colors ${location === link.href ? "text-primary font-semibold" : "text-muted-foreground hover:text-primary"}`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/contact" onClick={() => setIsOpen(false)}>
+            <Button variant="default" className="w-full font-semibold">Contact Us</Button>
+          </Link>
         </div>
       )}
     </nav>
+  );
+}
+
+function PageLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-[100dvh] w-full bg-background text-foreground selection:bg-primary/30">
+      <div className="noise-overlay"></div>
+      <Navbar />
+      <main className="pt-24">{children}</main>
+      <Footer />
+    </div>
   );
 }
 
@@ -188,10 +220,12 @@ function Hero() {
           </motion.p>
           
           <motion.div variants={fadeIn} className="flex flex-wrap gap-4">
-            <Button size="lg" className="h-14 px-8 text-base font-bold group" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
-              Start Building
-              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="h-14 px-8 text-base font-bold group">
+                Start Building
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
             <Button size="lg" variant="outline" className="h-14 px-8 text-base border-border/50 hover:bg-white/5" onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>
               View Services
             </Button>
@@ -334,10 +368,6 @@ function Workshop() {
                 alt="Modern Engineering Workspace" 
                 className="relative rounded-lg border border-border/50 shadow-2xl object-cover w-full aspect-[4/3]"
               />
-              <div className="absolute bottom-4 right-4 bg-background/90 backdrop-blur border border-border p-4 rounded text-sm font-mono flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
-                DEPLOYMENT_READY
-              </div>
             </div>
           </motion.div>
 
@@ -419,7 +449,7 @@ function Footer() {
         </p>
         <div className="flex gap-4 font-mono text-sm">
           <a href="#" className="text-muted-foreground hover:text-primary transition-colors">GitHub</a>
-          <a href="#" className="text-muted-foreground hover:text-primary transition-colors">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/whats2-build-86a4513b7" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors">LinkedIn</a>
           <a href="#" className="text-muted-foreground hover:text-primary transition-colors">Twitter</a>
         </div>
       </div>
@@ -429,16 +459,369 @@ function Footer() {
 
 function Home() {
   return (
-    <div className="min-h-[100dvh] w-full bg-background text-foreground selection:bg-primary/30">
-      <div className="noise-overlay"></div>
-      <Navbar />
+    <PageLayout>
       <Hero />
       <Services />
       <TechStack />
       <Workshop />
       <Contact />
-      <Footer />
-    </div>
+    </PageLayout>
+  );
+}
+
+function ContactPage() {
+  const [form, setForm] = React.useState({ name: "", email: "", company: "", service: "", message: "" });
+  const [submitted, setSubmitted] = React.useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <PageLayout>
+      <section className="py-20 relative">
+        <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
+        <div className="container relative z-10 mx-auto px-4 md:px-6 max-w-3xl">
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+            <motion.div variants={fadeIn} className="mb-12">
+              <div className="inline-flex items-center gap-2 text-primary text-sm font-mono mb-4 border border-primary/30 bg-primary/10 px-3 py-1 rounded-full">
+                <Mail className="h-4 w-4" />
+                Get in Touch
+              </div>
+              <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Contact Us</h1>
+              <p className="text-muted-foreground text-lg">Bring your idea, challenge, or existing problem. We'll respond within one business day.</p>
+            </motion.div>
+
+            {submitted ? (
+              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-20 border border-primary/30 rounded-xl bg-primary/5">
+                <CheckCircle2 className="h-16 w-16 text-primary mx-auto mb-6" />
+                <h2 className="text-3xl font-bold mb-3">Message Received</h2>
+                <p className="text-muted-foreground text-lg">We'll be in touch shortly. Stay tuned.</p>
+              </motion.div>
+            ) : (
+              <motion.form variants={fadeIn} onSubmit={handleSubmit} className="space-y-6 bg-card border border-border/50 rounded-xl p-8 shadow-xl">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-medium text-muted-foreground">Full Name *</label>
+                    <input required className="bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors" placeholder="Jane Smith" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-medium text-muted-foreground">Email Address *</label>
+                    <input required type="email" className="bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors" placeholder="jane@company.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-medium text-muted-foreground">Company / Organisation</label>
+                    <input className="bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors" placeholder="Acme Corp" value={form.company} onChange={e => setForm(f => ({ ...f, company: e.target.value }))} />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-medium text-muted-foreground">Service of Interest</label>
+                    <select className="bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors text-muted-foreground" value={form.service} onChange={e => setForm(f => ({ ...f, service: e.target.value }))}>
+                      <option value="">Select a service…</option>
+                      <option>Web Development</option>
+                      <option>Mobile Apps</option>
+                      <option>Backend & Systems</option>
+                      <option>Maintenance & DevOps</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-muted-foreground">Project Details *</label>
+                  <textarea required rows={6} className="bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Describe your project, goals, timeline, and any existing technical constraints…" value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} />
+                </div>
+                <Button type="submit" size="lg" className="w-full font-bold text-base h-14">
+                  Send Message <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </motion.form>
+            )}
+
+            <motion.div variants={fadeIn} className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="border border-border/50 rounded-xl p-6 bg-card flex items-start gap-4">
+                <Mail className="h-6 w-6 text-primary mt-1 shrink-0" />
+                <div>
+                  <p className="font-semibold mb-1">Email</p>
+                  <p className="text-muted-foreground text-sm">hello@whats2build.com</p>
+                </div>
+              </div>
+              <div className="border border-border/50 rounded-xl p-6 bg-card flex items-start gap-4">
+                <Layers className="h-6 w-6 text-primary mt-1 shrink-0" />
+                <div>
+                  <p className="font-semibold mb-1">LinkedIn</p>
+                  <a href="https://www.linkedin.com/in/whats2-build-86a4513b7" target="_blank" rel="noreferrer" className="text-primary text-sm hover:underline">Whats2Build Solutions</a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+    </PageLayout>
+  );
+}
+
+function FeedbackPage() {
+  const [form, setForm] = React.useState({ name: "", email: "", rating: "", feedback: "" });
+  const [submitted, setSubmitted] = React.useState(false);
+  const ratings = ["⭐ Poor", "⭐⭐ Fair", "⭐⭐⭐ Good", "⭐⭐⭐⭐ Great", "⭐⭐⭐⭐⭐ Excellent"];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <PageLayout>
+      <section className="py-20 relative">
+        <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
+        <div className="container relative z-10 mx-auto px-4 md:px-6 max-w-2xl">
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+            <motion.div variants={fadeIn} className="mb-12 text-center">
+              <div className="inline-flex items-center gap-2 text-primary text-sm font-mono mb-4 border border-primary/30 bg-primary/10 px-3 py-1 rounded-full">
+                <Wrench className="h-4 w-4" />
+                Share Your Experience
+              </div>
+              <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Feedback</h1>
+              <p className="text-muted-foreground text-lg">Your honest feedback helps us build better software and deliver a better experience.</p>
+            </motion.div>
+
+            {submitted ? (
+              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-20 border border-primary/30 rounded-xl bg-primary/5">
+                <CheckCircle2 className="h-16 w-16 text-primary mx-auto mb-6" />
+                <h2 className="text-3xl font-bold mb-3">Thank You!</h2>
+                <p className="text-muted-foreground text-lg">Your feedback means a lot to us. We'll use it to keep improving.</p>
+              </motion.div>
+            ) : (
+              <motion.form variants={fadeIn} onSubmit={handleSubmit} className="space-y-6 bg-card border border-border/50 rounded-xl p-8 shadow-xl">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-medium text-muted-foreground">Your Name</label>
+                    <input className="bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors" placeholder="Jane Smith" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-medium text-muted-foreground">Email Address</label>
+                    <input type="email" className="bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors" placeholder="jane@company.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-muted-foreground">Overall Rating *</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                    {ratings.map((r, i) => (
+                      <button key={i} type="button" onClick={() => setForm(f => ({ ...f, rating: r }))} className={`px-3 py-2 rounded-lg text-sm border transition-all ${form.rating === r ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:border-primary/50"}`}>
+                        {r.split(" ")[0]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-medium text-muted-foreground">Your Feedback *</label>
+                  <textarea required rows={6} className="bg-background border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Tell us what went well, what could be improved, and anything else on your mind…" value={form.feedback} onChange={e => setForm(f => ({ ...f, feedback: e.target.value }))} />
+                </div>
+                <Button type="submit" size="lg" className="w-full font-bold text-base h-14">
+                  Submit Feedback <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </motion.form>
+            )}
+          </motion.div>
+        </div>
+      </section>
+    </PageLayout>
+  );
+}
+
+const successStories = [
+  {
+    company: "FinTech Startup",
+    industry: "Finance",
+    result: "Reduced transaction processing time by 70% through a custom-built microservices backend replacing a legacy monolith.",
+    tech: ["Go", "PostgreSQL", "Docker", "AWS"],
+    metric: "70% faster"
+  },
+  {
+    company: "HealthCare Platform",
+    industry: "Healthcare",
+    result: "Delivered a HIPAA-compliant mobile app for patient data management with real-time sync across iOS and Android.",
+    tech: ["React Native", "Node.js", "GraphQL"],
+    metric: "40k+ users"
+  },
+  {
+    company: "E-Commerce Brand",
+    industry: "Retail",
+    result: "Rebuilt their storefront and checkout flow from scratch, achieving a 3x improvement in page load speed and a 28% increase in conversion.",
+    tech: ["React", "TypeScript", "Tailwind"],
+    metric: "3× faster"
+  },
+  {
+    company: "SaaS Analytics Tool",
+    industry: "B2B SaaS",
+    result: "Architected a scalable data pipeline processing over 5 million events per day with sub-second dashboard query times.",
+    tech: ["Python", "PostgreSQL", "Redis"],
+    metric: "5M events/day"
+  },
+  {
+    company: "Logistics Company",
+    industry: "Logistics",
+    result: "Built a real-time fleet tracking dashboard and driver app that reduced dispatch errors by 60%.",
+    tech: ["React", "Swift", "Node.js"],
+    metric: "60% fewer errors"
+  },
+  {
+    company: "EdTech Platform",
+    industry: "Education",
+    result: "Developed an adaptive learning platform with AI-driven content recommendations, scaling to 10k concurrent learners.",
+    tech: ["React", "Python", "Rust"],
+    metric: "10k concurrent users"
+  }
+];
+
+function SuccessStoriesPage() {
+  return (
+    <PageLayout>
+      <section className="py-20">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+            <motion.div variants={fadeIn} className="mb-16 text-center max-w-3xl mx-auto">
+              <div className="inline-flex items-center gap-2 text-primary text-sm font-mono mb-4 border border-primary/30 bg-primary/10 px-3 py-1 rounded-full">
+                <CheckCircle2 className="h-4 w-4" />
+                Proven Impact
+              </div>
+              <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Success Stories</h1>
+              <p className="text-muted-foreground text-lg">Real outcomes for real businesses. Here's a look at what we've helped build and the results we've delivered.</p>
+            </motion.div>
+
+            <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {successStories.map((story, i) => (
+                <motion.div key={i} variants={fadeIn} className="bg-card border border-border/50 rounded-xl p-8 flex flex-col gap-4 hover:border-primary/40 transition-colors group">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <p className="font-bold text-lg">{story.company}</p>
+                      <p className="text-primary text-sm font-mono">{story.industry}</p>
+                    </div>
+                    <span className="text-2xl font-extrabold text-primary shrink-0">{story.metric}</span>
+                  </div>
+                  <p className="text-muted-foreground text-sm leading-relaxed flex-1">{story.result}</p>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {story.tech.map(t => (
+                      <span key={t} className="text-xs font-mono bg-background border border-border px-2 py-1 rounded">{t}</span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <motion.div variants={fadeIn} className="mt-20 text-center border-t border-border/50 pt-16">
+              <h2 className="text-3xl font-bold mb-4">Ready to write your own success story?</h2>
+              <p className="text-muted-foreground mb-8">Join the companies that chose engineering excellence.</p>
+              <Link href="/contact">
+                <Button size="lg" className="h-14 px-10 font-bold text-base">
+                  Start a Project <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+    </PageLayout>
+  );
+}
+
+const projects = [
+  {
+    title: "FleetTrack Pro",
+    category: "Mobile + Web",
+    desc: "A real-time fleet management dashboard with driver mobile app, GPS tracking, and automated dispatch routing.",
+    stack: ["React", "Swift", "Node.js", "PostgreSQL"],
+    status: "Live"
+  },
+  {
+    title: "MediSync",
+    category: "Healthcare Platform",
+    desc: "HIPAA-compliant patient data platform with real-time sync, appointment scheduling, and secure messaging.",
+    stack: ["React Native", "GraphQL", "Node.js"],
+    status: "Live"
+  },
+  {
+    title: "LiquidLedger",
+    category: "FinTech",
+    desc: "High-throughput financial transaction engine processing millions of events per day with sub-millisecond latency.",
+    stack: ["Go", "PostgreSQL", "Redis", "Docker"],
+    status: "Live"
+  },
+  {
+    title: "LearnLoop",
+    category: "EdTech",
+    desc: "Adaptive learning platform with AI-driven curriculum recommendations, supporting 10k concurrent learners.",
+    stack: ["React", "Python", "Rust", "AWS"],
+    status: "Live"
+  },
+  {
+    title: "CartFlow",
+    category: "E-Commerce",
+    desc: "Headless storefront and checkout system with Salesforce CRM integration and real-time inventory sync.",
+    stack: ["React", "TypeScript", "Salesforce", "Node.js"],
+    status: "Live"
+  },
+  {
+    title: "DataPulse",
+    category: "SaaS Analytics",
+    desc: "Event-driven analytics pipeline with a real-time dashboard visualising 5M+ data points daily.",
+    stack: ["Python", "PostgreSQL", "React", "Redis"],
+    status: "Live"
+  }
+];
+
+function ProjectsPage() {
+  return (
+    <PageLayout>
+      <section className="py-20">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer}>
+            <motion.div variants={fadeIn} className="mb-16 text-center max-w-3xl mx-auto">
+              <div className="inline-flex items-center gap-2 text-primary text-sm font-mono mb-4 border border-primary/30 bg-primary/10 px-3 py-1 rounded-full">
+                <Layers className="h-4 w-4" />
+                Our Portfolio
+              </div>
+              <h1 className="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Projects</h1>
+              <p className="text-muted-foreground text-lg">A selection of products we've engineered from concept to production. Each one built with precision and purpose.</p>
+            </motion.div>
+
+            <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project, i) => (
+                <motion.div key={i} variants={fadeIn} className="bg-card border border-border/50 rounded-xl p-8 flex flex-col gap-4 hover:border-primary/40 transition-colors group">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <p className="font-bold text-xl">{project.title}</p>
+                      <p className="text-primary text-sm font-mono mt-1">{project.category}</p>
+                    </div>
+                    <span className="text-xs font-mono bg-primary/10 text-primary border border-primary/30 px-2 py-1 rounded-full flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block animate-pulse"></span>
+                      {project.status}
+                    </span>
+                  </div>
+                  <p className="text-muted-foreground text-sm leading-relaxed flex-1">{project.desc}</p>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    {project.stack.map(t => (
+                      <span key={t} className="text-xs font-mono bg-background border border-border px-2 py-1 rounded">{t}</span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <motion.div variants={fadeIn} className="mt-20 text-center border-t border-border/50 pt-16">
+              <h2 className="text-3xl font-bold mb-4">Have a project in mind?</h2>
+              <p className="text-muted-foreground mb-8">Let's engineer it together.</p>
+              <Link href="/contact">
+                <Button size="lg" className="h-14 px-10 font-bold text-base">
+                  Contact Us <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+    </PageLayout>
   );
 }
 
@@ -446,6 +829,10 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/contact" component={ContactPage} />
+      <Route path="/feedback" component={FeedbackPage} />
+      <Route path="/success-stories" component={SuccessStoriesPage} />
+      <Route path="/projects" component={ProjectsPage} />
       <Route component={NotFound} />
     </Switch>
   );

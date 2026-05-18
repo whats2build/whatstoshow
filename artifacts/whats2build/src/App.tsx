@@ -40,7 +40,7 @@ import { Button } from "@/components/ui/button";
 
 import heroBg from "./assets/hero-bg.png";
 import featureImg from "./assets/feature.png";
-import logo from "./assets/logo-transparent.png";
+import logo from "@assets/image_1779086464639.png";
 
 const queryClient = new QueryClient();
 
@@ -66,7 +66,7 @@ function Navbar() {
     <nav className="fixed top-0 w-full z-40 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="container mx-auto px-4 md:px-6 h-24 flex items-center justify-between">
         <div className="flex items-center">
-          <img src={logo} alt="Whats2Build Solutions" className="h-20 w-auto object-contain" />
+          <img src={logo} alt="Whats2Build Solutions" className="h-20 w-auto object-contain rounded-xl shadow-lg shadow-black/40" />
         </div>
         
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
@@ -347,7 +347,7 @@ function Footer() {
     <footer className="border-t border-border/50 bg-background py-12">
       <div className="container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center">
-          <img src={logo} alt="Whats2Build Solutions" className="h-10 w-auto" />
+          <img src={logo} alt="Whats2Build Solutions" className="h-16 w-auto object-contain rounded-xl shadow-md shadow-black/30" />
         </div>
         <p className="text-sm font-mono text-muted-foreground">
           © {new Date().getFullYear()} Whats2Build Engineering. All systems nominal.

@@ -29,7 +29,8 @@ import {
   SiRust,
   SiTailwindcss,
   SiSwift,
-  SiGraphql
+  SiGraphql,
+  SiSalesforce
 } from "react-icons/si";
 
 import { Toaster } from "@/components/ui/toaster";
@@ -64,16 +65,15 @@ function Navbar() {
     <nav className="fixed top-0 w-full z-40 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Terminal className="h-6 w-6 text-primary" />
           <span className="font-bold text-xl tracking-tight">Whats2Build</span>
         </div>
         
-        <div className="hidden md:flex items-center gap-8 text-sm font-mono text-muted-foreground">
-          <a href="#services" className="hover:text-primary transition-colors">/services</a>
-          <a href="#tech" className="hover:text-primary transition-colors">/tech</a>
-          <a href="#workshop" className="hover:text-primary transition-colors">/workshop</a>
-          <Button variant="default" className="font-mono font-bold" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
-            init_project()
+        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
+          <a href="#services" className="hover:text-primary transition-colors">Services</a>
+          <a href="#tech" className="hover:text-primary transition-colors">Technologies</a>
+          <a href="#workshop" className="hover:text-primary transition-colors">Our Approach</a>
+          <Button variant="default" className="font-semibold" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
+            Start a Project
           </Button>
         </div>
 
@@ -83,12 +83,12 @@ function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-background border-b border-border/50 px-4 py-4 flex flex-col gap-4 font-mono text-sm">
-          <a href="#services" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">/services</a>
-          <a href="#tech" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">/tech</a>
-          <a href="#workshop" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">/workshop</a>
-          <Button variant="default" className="w-full font-mono font-bold" onClick={() => { setIsOpen(false); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
-            init_project()
+        <div className="md:hidden bg-background border-b border-border/50 px-4 py-4 flex flex-col gap-4 text-sm">
+          <a href="#services" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">Services</a>
+          <a href="#tech" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">Technologies</a>
+          <a href="#workshop" onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-primary">Our Approach</a>
+          <Button variant="default" className="w-full font-semibold" onClick={() => { setIsOpen(false); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
+            Start a Project
           </Button>
         </div>
       )}
@@ -111,10 +111,6 @@ function Hero() {
           variants={staggerContainer}
           className="max-w-4xl"
         >
-          <motion.div variants={fadeIn} className="flex items-center gap-2 text-primary font-mono mb-4 text-sm md:text-base">
-            <span className="w-8 h-px bg-primary"></span>
-            <span>SYSTEM_ONLINE</span>
-          </motion.div>
           
           <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6 leading-tight">
             You conceive it. <br/>
@@ -126,12 +122,12 @@ function Hero() {
           </motion.p>
           
           <motion.div variants={fadeIn} className="flex flex-wrap gap-4">
-            <Button size="lg" className="h-14 px-8 text-base font-bold font-mono group" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
-              start_build
+            <Button size="lg" className="h-14 px-8 text-base font-bold group" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
+              Start Building
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button size="lg" variant="outline" className="h-14 px-8 text-base font-mono border-border/50 hover:bg-white/5" onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>
-              view_specs
+            <Button size="lg" variant="outline" className="h-14 px-8 text-base border-border/50 hover:bg-white/5" onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}>
+              View Services
             </Button>
           </motion.div>
         </motion.div>
@@ -207,7 +203,8 @@ const techStack = [
   { icon: SiDocker, name: "Docker" },
   { icon: Cloud, name: "AWS" },
   { icon: SiTailwindcss, name: "Tailwind" },
-  { icon: SiGraphql, name: "GraphQL" }
+  { icon: SiGraphql, name: "GraphQL" },
+  { icon: SiSalesforce, name: "Salesforce" }
 ];
 
 function TechStack() {
@@ -349,7 +346,6 @@ function Footer() {
     <footer className="border-t border-border/50 bg-background py-12">
       <div className="container mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-2">
-          <Terminal className="h-5 w-5 text-primary" />
           <span className="font-bold tracking-tight">Whats2Build</span>
         </div>
         <p className="text-sm font-mono text-muted-foreground">
